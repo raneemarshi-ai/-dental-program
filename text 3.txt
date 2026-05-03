@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>طبيبة الأسنان – رحلة التميز</title>
+
+<style>
+:root {
+  --teal: #0d9488;
+  --teal-light: #14b8a6;
+  --gold: #f59e0b;
+  --dark: #0f172a;
+  --text: #e2e8f0;
+  --border: rgba(20,184,166,0.18);
+  --card-bg: rgba(30,41,59,0.85);
+}
+
+body {
+  font-family: 'Cairo', sans-serif;
+  background: var(--dark);
+  color: var(--text);
+  margin: 0;
+}
+
+/* HEADER */
+header {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px;
+  background: #1e293b;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* PAGES */
+.page { display: none; padding: 20px; }
+.page.active { display: block; }
+
+/* HERO */
+.hero { text-align: center; margin-bottom: 20px; }
+
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  padding: 15px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div>🦷 طريق التميز</div>
+  <div>
+    <button onclick="showPage('home')">الرئيسية</button>
+    <button onclick="showPage('schedule')">الجدول</button>
+    <button onclick="showPage('quiz')">اختبار</button>
+  </div>
+</header>
+
+<!-- HOME -->
+<div id="page-home" class="page active">
+  <div class="hero">
+    <h1>رحلتك تبدأ اليوم</h1>
+    <p>3 ساعات يومياً لتطويرك كطبيبة أسنان</p>
+  </div>
+
+  <div class="card">📖 قراءة علمية</div>
+  <div class="card">🎥 فيديوهات تعليمية</div>
+  <div class="card">🎙 بودكاست</div>
+</div>
+
+<!-- SCHEDULE -->
+<div id="page-schedule" class="page">
+  <h2>الجدول</h2>
+  <div class="card">٧-٨ قراءة</div>
+  <div class="card">٨-٩ فيديو</div>
+</div>
+
+<!-- QUIZ -->
+<div id="page-quiz" class="page">
+  <h2>اختبار بسيط</h2>
+  <p>أي مادة تستخدم في الحشوات؟</p>
+  <button onclick="answer(true)">Composite</button>
+  <button onclick="answer(false)">Amalgam</button>
+  <p id="result"></p>
+</div>
+
+<script>
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+}
+
+function answer(correct) {
+  document.getElementById('result').textContent =
+    correct ? "✅ صح" : "❌ غلط";
+}
+</script>
+
+</body>
+</html>
